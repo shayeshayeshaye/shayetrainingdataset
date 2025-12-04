@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>generate generating generation</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f8f7f4;
+            --text: #1a1a1a;
+            --accent: #d4af37;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --hover-shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'EB Garamond', serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        header {
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: rgba(26, 26, 26, 0.6);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            animation: cardFadeIn 0.6s ease-out both;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover::before {
+            transform: translateX(0);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px var(--hover-shadow);
+        }
+
+        .card-type {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            font-size: 0.875rem;
+            color: rgba(26, 26, 26, 0.5);
+            margin-top: auto;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+        .card:nth-child(4) { animation-delay: 0.2s; }
+        .card:nth-child(5) { animation-delay: 0.25s; }
+        .card:nth-child(6) { animation-delay: 0.3s; }
+        .card:nth-child(7) { animation-delay: 0.35s; }
+        .card:nth-child(8) { animation-delay: 0.4s; }
+        .card:nth-child(9) { animation-delay: 0.45s; }
+        .card:nth-child(10) { animation-delay: 0.5s; }
+        .card:nth-child(11) { animation-delay: 0.55s; }
+        .card:nth-child(12) { animation-delay: 0.6s; }
+        .card:nth-child(13) { animation-delay: 0.65s; }
+        .card:nth-child(14) { animation-delay: 0.7s; }
+        .card:nth-child(15) { animation-delay: 0.75s; }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            header {
+                margin-bottom: 2rem;
+            }
+        }
+
+        footer {
+            max-width: 1400px;
+            margin: 4rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            text-align: center;
+            color: rgba(26, 26, 26, 0.5);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>generate generating generation</h1>
+        <p class="subtitle">Shaye's Training Data Set</p>
+    </header>
+
+    <div class="grid">
+        <a href="https://www.microsoft.com/en-us/research/articles/the-metacognitive-demands-and-opportunities-of-generative-ai/" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Article</div>
+            <div class="card-title">The Metacognitive Demands and Opportunities of Generative AI</div>
+            <div class="card-meta">Microsoft Research</div>
+        </a>
+
+        <a href="https://archive.rhizome.org/" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Archive</div>
+            <div class="card-title">The Rhizome Archive</div>
+            <div class="card-meta">Digital art preservation</div>
+        </a>
+
+        <a href="http://feltron.com/" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Portfolio</div>
+            <div class="card-title">Feltron.com</div>
+            <div class="card-meta">Nicholas Felton Annual Reports</div>
+        </a>
+
+        <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Platform</div>
+            <div class="card-title">Behance</div>
+            <div class="card-meta">Creative portfolio showcase</div>
+        </a>
+
+        <a href="https://www.langflow.org/" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Tool</div>
+            <div class="card-title">Langflow</div>
+            <div class="card-meta">Low-code AI builder</div>
+        </a>
+
+        <a href="https://thephotographersgallery.org.uk/whats-on/watch-screen-walk-chia-amisola" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Performance</div>
+            <div class="card-title">Screen Walk with Chia Amisola</div>
+            <div class="card-meta">Desktop performance art</div>
+        </a>
+
+        <a href="https://en.wikipedia.org/wiki/The_medium_is_the_message" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Theory</div>
+            <div class="card-title">The Medium is the Message</div>
+            <div class="card-meta">Marshall McLuhan</div>
+        </a>
+
+        <a href="https://en.wikipedia.org/wiki/Chinese_room" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Thought Experiment</div>
+            <div class="card-title">Chinese Room</div>
+            <div class="card-meta">Philosophy of mind</div>
+        </a>
+
+        <a href="https://en.wikipedia.org/wiki/Anton_syndrome" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Condition</div>
+            <div class="card-title">Anton Syndrome</div>
+            <div class="card-meta">Cortical blindness</div>
+        </a>
+
+        <a href="https://en.wikipedia.org/wiki/Intentionality" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Philosophy</div>
+            <div class="card-title">Intentionality</div>
+            <div class="card-meta">Aboutness and directedness</div>
+        </a>
+
+        <a href="https://en.wikipedia.org/wiki/Mandela_effect" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Phenomenon</div>
+            <div class="card-title">The Mandela Effect</div>
+            <div class="card-meta">False collective memory</div>
+        </a>
+
+        <a href="https://www.thebeliever.net/the-sentence-is-a-lonely-place/" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Essay</div>
+            <div class="card-title">The Sentence is a Lonely Place</div>
+            <div class="card-meta">Gary Lutz</div>
+        </a>
+
+        <a href="https://www.amazon.com/Recursion-Novel-Blake-Crouch/dp/1524759791" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Book</div>
+            <div class="card-title">Recursion</div>
+            <div class="card-meta">Blake Crouch</div>
+        </a>
+
+        <a href="https://www.amazon.com/House-Leaves-Mark-Z-Danielewski/dp/0375703764" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Book</div>
+            <div class="card-title">House of Leaves</div>
+            <div class="card-meta">Mark Z. Danielewski</div>
+        </a>
+
+        <a href="https://www.penguinrandomhouse.com/books/669953/sea-of-tranquility-by-emily-st-john-mandel/" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-type">Book</div>
+            <div class="card-title">Sea of Tranquility</div>
+            <div class="card-meta">Emily St. John Mandel</div>
+        </a>
+    </div>
+
+    <footer>
+        <p>An interactive reference collection · Created December 2025</p>
+    </footer>
+</body>
+</html>
